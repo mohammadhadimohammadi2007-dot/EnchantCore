@@ -1,0 +1,21 @@
+# Tome item templates. Used at the Enchanting Table GUI, not the anvil.
+tomes:
+  RENEWAL:
+    name: "<gradient:#ff55ff:#ffff55>Tome of Renewal</gradient>"
+    material: WRITTEN_BOOK
+    lore:
+      - "<gray>Rerolls the 3 enchant options"
+      - "<gray>at the enchanting table for you."
+  REVERSAL:
+    name: "<gradient:#ffff55:#ff55ff>Tome of Reversal</gradient>"
+    material: WRITTEN_BOOK
+    lore:
+      - "<gray>Reverts the enchant options"
+      - "<gray>to your previous set at this table."
+
+ash:
+  name: "<gradient:#aaaaaa:#ffffff>Ashes o' Enchanting</gradient>"
+  material: GUNPOWDER
+  lore:
+    - "<gray>Combine on anvil with an enchanted book"
+    - "<gray>to reduce its Shatter chance."

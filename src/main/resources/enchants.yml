@@ -1,0 +1,498 @@
+# Enchant definitions.
+# categories: list of item categories this enchant can go on.
+#   SWORD AXE PICKAXE SHOVEL HOE TRIDENT BOW CROSSBOW FISHING_ROD SPEAR
+#   HELMET CHESTPLATE LEGGINGS BOOTS ELYTRA SHIELD UNIVERSAL
+enchants:
+
+  # ══════════════════════════════════════════════════════════
+  # VANILLA WRAPPERS (rendered via custom lore, glow forced on)
+  # ══════════════════════════════════════════════════════════
+
+  sharpness:
+    name: "<red>Sharpness"
+    categories: [ SWORD, AXE ]
+    max: 5
+    weight: 12
+    min-tier: 1
+    description: "Increases melee damage."
+    custom: false
+    vanilla: minecraft:sharpness
+    incompatible: [ smite, bane_of_arthropods ]
+  smite:
+    name: "<red>Smite"
+    categories: [ SWORD, AXE ]
+    max: 5
+    weight: 6
+    min-tier: 1
+    description: "Extra damage vs undead."
+    custom: false
+    vanilla: minecraft:smite
+    incompatible: [ sharpness, bane_of_arthropods ]
+  bane_of_arthropods:
+    name: "<red>Bane of Arthropods"
+    categories: [ SWORD, AXE ]
+    max: 5
+    weight: 5
+    min-tier: 1
+    description: "Extra damage vs arthropods."
+    custom: false
+    vanilla: minecraft:bane_of_arthropods
+    incompatible: [ sharpness, smite ]
+  fire_aspect:
+    name: "<gold>Fire Aspect"
+    categories: [ SWORD, AXE ]
+    max: 2
+    weight: 5
+    min-tier: 2
+    description: "Sets target on fire."
+    custom: false
+    vanilla: minecraft:fire_aspect
+  knockback:
+    name: "<yellow>Knockback"
+    categories: [ SWORD ]
+    max: 2
+    weight: 5
+    min-tier: 1
+    description: "Enemies fly further on hit."
+    custom: false
+    vanilla: minecraft:knockback
+  looting:
+    name: "<gold>Looting"
+    categories: [ SWORD, AXE ]
+    max: 3
+    weight: 5
+    min-tier: 2
+    description: "More mob drops."
+    custom: false
+    vanilla: minecraft:looting
+
+  efficiency:
+    name: "<aqua>Efficiency"
+    categories: [ PICKAXE, AXE, SHOVEL, HOE ]
+    max: 5
+    weight: 12
+    min-tier: 1
+    description: "Break blocks faster."
+    custom: false
+    vanilla: minecraft:efficiency
+  fortune:
+    name: "<gold>Fortune"
+    categories: [ PICKAXE, AXE, SHOVEL, HOE ]
+    max: 3
+    weight: 5
+    min-tier: 2
+    description: "More block drops."
+    custom: false
+    vanilla: minecraft:fortune
+    incompatible: [ silk_touch ]
+  silk_touch:
+    name: "<light_purple>Silk Touch"
+    categories: [ PICKAXE, AXE, SHOVEL, HOE ]
+    max: 1
+    weight: 4
+    min-tier: 2
+    description: "Blocks drop themselves."
+    custom: false
+    vanilla: minecraft:silk_touch
+    incompatible: [ fortune ]
+
+  power:
+    name: "<red>Power"
+    categories: [ BOW ]
+    max: 5
+    weight: 12
+    min-tier: 1
+    description: "More arrow damage."
+    custom: false
+    vanilla: minecraft:power
+  punch:
+    name: "<red>Punch"
+    categories: [ BOW ]
+    max: 2
+    weight: 5
+    min-tier: 1
+    description: "Arrows knock back further."
+    custom: false
+    vanilla: minecraft:punch
+  flame:
+    name: "<gold>Flame"
+    categories: [ BOW ]
+    max: 1
+    weight: 5
+    min-tier: 2
+    description: "Ignites targets."
+    custom: false
+    vanilla: minecraft:flame
+  infinity:
+    name: "<light_purple>Infinity"
+    categories: [ BOW ]
+    max: 1
+    weight: 3
+    min-tier: 3
+    description: "Never consume arrows."
+    custom: false
+    vanilla: minecraft:infinity
+    incompatible: [ mending ]
+
+  quick_charge:
+    name: "<aqua>Quick Charge"
+    categories: [ CROSSBOW ]
+    max: 3
+    weight: 8
+    min-tier: 1
+    description: "Faster crossbow reload."
+    custom: false
+    vanilla: minecraft:quick_charge
+  multishot:
+    name: "<gold>Multishot"
+    categories: [ CROSSBOW ]
+    max: 1
+    weight: 4
+    min-tier: 2
+    description: "Fires 3 arrows at once."
+    custom: false
+    vanilla: minecraft:multishot
+    incompatible: [ piercing ]
+  piercing:
+    name: "<yellow>Piercing"
+    categories: [ CROSSBOW ]
+    max: 4
+    weight: 6
+    min-tier: 2
+    description: "Arrows pierce through mobs."
+    custom: false
+    vanilla: minecraft:piercing
+    incompatible: [ multishot ]
+
+  impaling:
+    name: "<blue>Impaling"
+    categories: [ TRIDENT ]
+    max: 5
+    weight: 10
+    min-tier: 1
+    description: "Extra damage to sea creatures."
+    custom: false
+    vanilla: minecraft:impaling
+  loyalty:
+    name: "<aqua>Loyalty"
+    categories: [ TRIDENT ]
+    max: 3
+    weight: 8
+    min-tier: 2
+    description: "Trident returns after thrown."
+    custom: false
+    vanilla: minecraft:loyalty
+    incompatible: [ riptide ]
+  channeling:
+    name: "<yellow>Channeling"
+    categories: [ TRIDENT ]
+    max: 1
+    weight: 3
+    min-tier: 3
+    description: "Summon lightning during storm."
+    custom: false
+    vanilla: minecraft:channeling
+    incompatible: [ riptide ]
+  riptide:
+    name: "<blue>Riptide"
+    categories: [ TRIDENT ]
+    max: 3
+    weight: 5
+    min-tier: 2
+    description: "Launch yourself in rain/water."
+    custom: false
+    vanilla: minecraft:riptide
+    incompatible: [ loyalty, channeling ]
+
+  luck_of_the_sea:
+    name: "<green>Luck of the Sea"
+    categories: [ FISHING_ROD ]
+    max: 3
+    weight: 6
+    min-tier: 2
+    description: "Better fishing loot."
+    custom: false
+    vanilla: minecraft:luck_of_the_sea
+  lure:
+    name: "<aqua>Lure"
+    categories: [ FISHING_ROD ]
+    max: 3
+    weight: 6
+    min-tier: 1
+    description: "Faster fish bites."
+    custom: false
+    vanilla: minecraft:lure
+
+  protection:
+    name: "<blue>Protection"
+    categories: [ HELMET, CHESTPLATE, LEGGINGS, BOOTS ]
+    max: 4
+    weight: 10
+    min-tier: 1
+    description: "Reduce most damage."
+    custom: false
+    vanilla: minecraft:protection
+    incompatible: [ blast_protection, fire_protection, projectile_protection ]
+  blast_protection:
+    name: "<blue>Blast Protection"
+    categories: [ HELMET, CHESTPLATE, LEGGINGS, BOOTS ]
+    max: 4
+    weight: 6
+    min-tier: 1
+    description: "Reduce explosion damage."
+    custom: false
+    vanilla: minecraft:blast_protection
+    incompatible: [ protection, fire_protection, projectile_protection ]
+  fire_protection:
+    name: "<red>Fire Protection"
+    categories: [ HELMET, CHESTPLATE, LEGGINGS, BOOTS ]
+    max: 4
+    weight: 6
+    min-tier: 1
+    description: "Reduce fire damage."
+    custom: false
+    vanilla: minecraft:fire_protection
+    incompatible: [ protection, blast_protection, projectile_protection ]
+  projectile_protection:
+    name: "<blue>Projectile Protection"
+    categories: [ HELMET, CHESTPLATE, LEGGINGS, BOOTS ]
+    max: 4
+    weight: 6
+    min-tier: 1
+    description: "Reduce projectile damage."
+    custom: false
+    vanilla: minecraft:projectile_protection
+    incompatible: [ protection, blast_protection, fire_protection ]
+  feather_falling:
+    name: "<gray>Feather Falling"
+    categories: [ BOOTS ]
+    max: 4
+    weight: 6
+    min-tier: 1
+    description: "Reduce fall damage."
+    custom: false
+    vanilla: minecraft:feather_falling
+  respiration:
+    name: "<aqua>Respiration"
+    categories: [ HELMET ]
+    max: 3
+    weight: 5
+    min-tier: 2
+    description: "Breathe longer underwater."
+    custom: false
+    vanilla: minecraft:respiration
+  aqua_affinity:
+    name: "<aqua>Aqua Affinity"
+    categories: [ HELMET ]
+    max: 1
+    weight: 4
+    min-tier: 2
+    description: "Mine faster underwater."
+    custom: false
+    vanilla: minecraft:aqua_affinity
+  thorns:
+    name: "<dark_red>Thorns"
+    categories: [ HELMET, CHESTPLATE, LEGGINGS, BOOTS ]
+    max: 3
+    weight: 4
+    min-tier: 2
+    description: "Reflect damage to attackers."
+    custom: false
+    vanilla: minecraft:thorns
+  depth_strider:
+    name: "<blue>Depth Strider"
+    categories: [ BOOTS ]
+    max: 3
+    weight: 4
+    min-tier: 2
+    description: "Move faster underwater."
+    custom: false
+    vanilla: minecraft:depth_strider
+    incompatible: [ frost_walker ]
+  frost_walker:
+    name: "<aqua>Frost Walker"
+    categories: [ BOOTS ]
+    max: 2
+    weight: 3
+    min-tier: 2
+    description: "Freeze water into ice under you."
+    custom: false
+    vanilla: minecraft:frost_walker
+    incompatible: [ depth_strider ]
+  soul_speed:
+    name: "<gold>Soul Speed"
+    categories: [ BOOTS ]
+    max: 3
+    weight: 3
+    min-tier: 2
+    description: "Move faster on soul sand/soil."
+    custom: false
+    vanilla: minecraft:soul_speed
+
+  unbreaking:
+    name: "<gray>Unbreaking"
+    categories: [ UNIVERSAL ]
+    max: 3
+    weight: 8
+    min-tier: 1
+    description: "Item takes damage less often."
+    custom: false
+    vanilla: minecraft:unbreaking
+  mending:
+    name: "<light_purple>Mending"
+    categories: [ UNIVERSAL ]
+    max: 1
+    weight: 2
+    min-tier: 3
+    description: "Repair with XP orbs."
+    custom: false
+    vanilla: minecraft:mending
+    incompatible: [ infinity ]
+
+  # ══════════════════════════════════════════════════════════
+  # CUSTOM ORIGIN-REALMS-STYLE
+  # ══════════════════════════════════════════════════════════
+
+  backstab:
+    name: "<dark_red>Backstab"
+    categories: [ SWORD, AXE ]
+    max: 3
+    weight: 5
+    min-tier: 2
+    description: "Extra damage when hitting from behind."
+    custom: true
+  leech:
+    name: "<dark_red>Leech"
+    categories: [ SWORD, AXE ]
+    max: 3
+    weight: 4
+    min-tier: 2
+    description: "Chance to heal 1 heart when damaging enemies."
+    custom: true
+  sweeping:
+    name: "<gray>Sweeping Edge"
+    categories: [ SWORD ]
+    max: 3
+    weight: 5
+    min-tier: 1
+    description: "Melee hits damage nearby enemies too."
+    custom: true
+  soul_collector:
+    name: "<dark_purple>Soul Collector"
+    categories: [ SWORD, AXE ]
+    max: 3
+    weight: 3
+    min-tier: 2
+    description: "Killed mobs drop bonus XP."
+    custom: true
+  executioner:
+    name: "<red>Executioner"
+    categories: [ AXE ]
+    max: 3
+    weight: 3
+    min-tier: 2
+    description: "Bonus damage vs low-HP enemies."
+    custom: true
+
+  vein_miner:
+    name: "<green>Vein Miner"
+    categories: [ PICKAXE ]
+    max: 1
+    weight: 3
+    min-tier: 3
+    description: "Mining ore breaks the entire vein."
+    custom: true
+    incompatible: [ silk_touch ]
+  auto_smelt:
+    name: "<gold>Auto Smelt"
+    categories: [ PICKAXE ]
+    max: 1
+    weight: 3
+    min-tier: 2
+    description: "Ores drop smelted."
+    custom: true
+    incompatible: [ silk_touch ]
+  siphon:
+    name: "<aqua>Siphon"
+    categories: [ PICKAXE, AXE, SHOVEL ]
+    max: 1
+    weight: 2
+    min-tier: 3
+    description: "Broken blocks go straight to your inventory."
+    custom: true
+  tree_feller:
+    name: "<green>Tree Feller"
+    categories: [ AXE ]
+    max: 1
+    weight: 3
+    min-tier: 2
+    description: "Chopping wood fells the entire tree."
+    custom: true
+
+  explosive:
+    name: "<gold>Explosive"
+    categories: [ BOW, CROSSBOW ]
+    max: 3
+    weight: 3
+    min-tier: 3
+    description: "Chance for arrows to explode on impact."
+    custom: true
+    incompatible: [ burst ]
+  burst:
+    name: "<gold>Burst"
+    categories: [ BOW ]
+    max: 3
+    weight: 3
+    min-tier: 3
+    description: "Fire a spread of arrows on release."
+    custom: true
+    incompatible: [ explosive ]
+  homing:
+    name: "<light_purple>Homing"
+    categories: [ BOW, CROSSBOW ]
+    max: 2
+    weight: 2
+    min-tier: 3
+    description: "Arrows track the closest enemy."
+    custom: true
+
+  retreat:
+    name: "<yellow>Retreat"
+    categories: [ LEGGINGS ]
+    max: 3
+    weight: 4
+    min-tier: 2
+    description: "Sprint faster when low on health."
+    custom: true
+  vaulting:
+    name: "<green>Vaulting"
+    categories: [ BOOTS ]
+    max: 3
+    weight: 3
+    min-tier: 2
+    description: "Higher jumps."
+    custom: true
+  cushion:
+    name: "<white>Cushion"
+    categories: [ BOOTS ]
+    max: 2
+    weight: 3
+    min-tier: 1
+    description: "Reduce fall damage significantly."
+    custom: true
+  guardian:
+    name: "<blue>Guardian"
+    categories: [ CHESTPLATE ]
+    max: 3
+    weight: 3
+    min-tier: 3
+    description: "Take less damage while blocking."
+    custom: true
+  night_owl:
+    name: "<dark_purple>Night Owl"
+    categories: [ HELMET ]
+    max: 1
+    weight: 3
+    min-tier: 2
+    description: "Grants night vision."
+    custom: true

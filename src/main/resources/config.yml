@@ -1,0 +1,287 @@
+# EnchantCore — main config
+# Language: set message file loaded from messages.yml
+language: en
+
+# Anvil XP costs (levels consumed on click)
+anvil:
+  book-xp-cost:
+    1: 3
+    2: 6
+    3: 10
+    4: 15
+    5: 20
+  rune-xp-cost:
+    power: 15
+    slot: 20
+    protection: 10
+  ash-xp-cost: 2
+
+# Enchanting table
+table:
+  # bookshelf → tier. tier1 is 0 so offers still appear with no bookshelves.
+  bookshelves-tier1: 0
+  bookshelves-tier2: 12
+  bookshelves-tier3: 20
+  # lapis + xp cost per tier index (0 = tier 1, 2 = tier 3)
+  lapis-cost: [ 1, 2, 3 ]
+  level-cost: [ 1, 2, 3 ]
+  # options rolled per tier per player per table
+  options-per-tier: 3
+
+# Shatter chance when applying an enchant book on an item.
+# Based on the offer SLOT the book was rolled from (0/1/2 → tier 1/2/3),
+# NOT the enchant level. Sweeping Edge III bought from slot 0 has the same
+# shatter as Sweeping Edge I bought from slot 0.
+shatter:
+  by-slot:
+    0: 25   # 1 XP + 1 lapis roll
+    1: 20   # 2 XP + 2 lapis roll
+    2: 15   # 3 XP + 3 lapis roll (max tier)
+  # Extra shatter% added when the table has few bookshelves. Scales linearly
+  # from `low-shelf-bonus-max` at 0 shelves down to 0 at `low-shelf-bonus-zero-at`.
+  low-shelf-bonus-max: 10
+  low-shelf-bonus-zero-at: 20
+  # floor after ashes applied
+  min-percent: 0
+  # each ash reduces the book's shatter% by this amount
+  ash-reduction-per-use: 5
+  # applying a book on a shatter-protected item cannot shatter it (Protection Rune absorbs)
+  protection-rune-consumed-on-block: true
+  # Custom model data applied to a shattered item. 0 = don't change model.
+  # On repair, the item reverts to whatever model-data it had BEFORE shattering.
+  shattered-model-data: 0
+
+# Runes
+runes:
+  slot-cap: 12
+  power-cap-check: true  # don't raise past per-enchant max
+
+# Pebble repair
+pebble:
+  # money charged by economy (Vault → EssentialsX). If economy missing, falls back to emeralds.
+  cost-money: 500
+  cost-emeralds-fallback: 8
+  # real-time minutes to repair (Origin Realms says one Minecraft day ≈ 20 min real)
+  repair-minutes: 20
+
+# Phineas
+phineas:
+  # give N enchanted books, get M ashes
+  books-per-trade: 1
+  ashes-per-trade: 2
+
+# Enchanting Table interact — cancel vanilla, open GUI
+override-vanilla-table: true
+
+# Enable per-material default slots (see slots.yml)
+slots-enabled: true
+
+# Vein miner
+vein-miner:
+  # cap on total chained blocks (including start)
+  max-blocks: 32
+  # if true, include diagonal neighbors; false = strict face-adjacent (recommended)
+  diagonal: false
+
+# Tree feller
+tree-feller:
+  max-blocks: 48
+
+# Custom model data for each custom item (0 = none). Requires your resource pack to have the model.
+model-data:
+  category-book: 0        # fallback if a specific category has no override below
+  category-books:
+    SWORD: 0
+    AXE: 0
+    PICKAXE: 0
+    SHOVEL: 0
+    HOE: 0
+    TRIDENT: 0
+    BOW: 0
+    CROSSBOW: 0
+    FISHING_ROD: 0
+    SPEAR: 0
+    HELMET: 0
+    CHESTPLATE: 0
+    LEGGINGS: 0
+    BOOTS: 0
+    ELYTRA: 0
+    SHIELD: 0
+  enchanted-book: 0
+  rune-power: 0
+  rune-slot: 0
+  rune-protection: 0
+  tome-renewal: 0
+  tome-reversal: 0
+  ash: 0
+
+# Soul Collector — chance for a "Soul" of a mob to drop when a player kills it.
+# Souls will eventually be used to craft mob spawners (that system is not built yet).
+#
+# Each mob has its OWN material, model-data, name, and lore so you can point every
+# soul at a different resource-pack model. Any field a mob omits is filled from
+# `default` below. `chance` is 0-100 (decimals allowed). Omitting a mob disables it.
+# `<mob>` in a name/lore line is replaced with the mob's pretty name.
+soul-collector:
+  enabled: true
+
+  default:
+    material: GHAST_TEAR
+    model-data: 0
+    name: "<gradient:#dd88ff:#88aaff>Soul of <mob></gradient>"
+    lore:
+      - "<gray>A fragment of a fallen <mob>."
+      - "<dark_gray><italic>Used to craft Spawners (coming soon).</italic>"
+
+  mobs:
+    ZOMBIE:
+      chance: 5.0
+      material: ROTTEN_FLESH
+      model-data: 1001
+      name: "<dark_green>Zombie Soul"
+      lore:
+        - "<gray>Reeks of decay."
+        - "<dark_gray><italic>Soul Collector · Zombie</italic>"
+    SKELETON:
+      chance: 5.0
+      material: BONE
+      model-data: 1002
+      name: "<white>Skeleton Soul"
+      lore:
+        - "<gray>Bone-white and cold to the touch."
+    CREEPER:
+      chance: 4.0
+      material: GUNPOWDER
+      model-data: 1003
+      name: "<green>Creeper Soul"
+      lore:
+        - "<gray>Hisssss..."
+    SPIDER:
+      chance: 5.0
+      material: SPIDER_EYE
+      model-data: 1004
+      name: "<dark_red>Spider Soul"
+    CAVE_SPIDER:
+      chance: 5.0
+      material: FERMENTED_SPIDER_EYE
+      model-data: 1005
+      name: "<dark_purple>Cave Spider Soul"
+    ENDERMAN:
+      chance: 2.0
+      material: ENDER_PEARL
+      model-data: 1006
+      name: "<dark_purple>Enderman Soul"
+    BLAZE:
+      chance: 3.0
+      material: BLAZE_POWDER
+      model-data: 1007
+      name: "<gold>Blaze Soul"
+    WITCH:
+      chance: 2.5
+      material: GLASS_BOTTLE
+      model-data: 1008
+      name: "<light_purple>Witch Soul"
+    WITHER_SKELETON:
+      chance: 2.0
+      material: WITHER_SKELETON_SKULL
+      model-data: 1009
+      name: "<black>Wither Skeleton Soul"
+    PIGLIN:
+      chance: 3.0
+      material: GOLD_NUGGET
+      model-data: 1010
+      name: "<gold>Piglin Soul"
+    GHAST:
+      chance: 2.5
+      material: GHAST_TEAR
+      model-data: 1011
+      name: "<white>Ghast Soul"
+    SLIME:
+      chance: 5.0
+      material: SLIME_BALL
+      model-data: 1012
+      name: "<green>Slime Soul"
+    MAGMA_CUBE:
+      chance: 4.0
+      material: MAGMA_CREAM
+      model-data: 1013
+      name: "<gold>Magma Cube Soul"
+    DROWNED:
+      chance: 5.0
+      material: NAUTILUS_SHELL
+      model-data: 1014
+      name: "<aqua>Drowned Soul"
+    HUSK:
+      chance: 5.0
+      material: SAND
+      model-data: 1015
+      name: "<yellow>Husk Soul"
+    STRAY:
+      chance: 5.0
+      material: BLUE_ICE
+      model-data: 1016
+      name: "<aqua>Stray Soul"
+    PHANTOM:
+      chance: 3.0
+      material: PHANTOM_MEMBRANE
+      model-data: 1017
+      name: "<dark_purple>Phantom Soul"
+    GUARDIAN:
+      chance: 3.0
+      material: PRISMARINE_SHARD
+      model-data: 1018
+      name: "<aqua>Guardian Soul"
+    IRON_GOLEM:
+      chance: 1.5
+      material: IRON_INGOT
+      model-data: 1019
+      name: "<gray>Iron Golem Soul"
+    COW:
+      chance: 8.0
+      material: LEATHER
+      model-data: 1020
+      name: "<gold>Cow Soul"
+    PIG:
+      chance: 8.0
+      material: PORKCHOP
+      model-data: 1021
+      name: "<light_purple>Pig Soul"
+    SHEEP:
+      chance: 8.0
+      material: WHITE_WOOL
+      model-data: 1022
+      name: "<white>Sheep Soul"
+    CHICKEN:
+      chance: 8.0
+      material: FEATHER
+      model-data: 1023
+      name: "<yellow>Chicken Soul"
+    RABBIT:
+      chance: 6.0
+      material: RABBIT_FOOT
+      model-data: 1024
+      name: "<gold>Rabbit Soul"
+    VILLAGER:
+      chance: 1.0
+      material: EMERALD
+      model-data: 1025
+      name: "<green>Villager Soul"
+    HORSE:
+      chance: 3.0
+      material: SADDLE
+      model-data: 1026
+      name: "<gold>Horse Soul"
+    WOLF:
+      chance: 4.0
+      material: BONE_MEAL
+      model-data: 1027
+      name: "<gray>Wolf Soul"
+
+# Category books buyable / giveable input for the enchanting table.
+category-books:
+  # name pattern per category. Placeholders: <cat>
+  name-format: "<gradient:#ffdd77:#ff8855>Book of <cat></gradient>"
+  material: BOOK
+  lore:
+    - "<gray>Place in an Enchanting Table"
+    - "<gray>to reveal <cat>-specific enchants."

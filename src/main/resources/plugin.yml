@@ -1,0 +1,23 @@
+name: EnchantCore
+version: ${project.version}
+main: ir.mohammadhadi.enchantcore.EnchantCore
+api-version: '1.21'
+author: mohammadhadi
+description: Origin Realms style custom enchant system.
+folia-supported: false
+softdepend: [ Vault ]
+
+commands:
+  enchantcore:
+    description: Root command for EnchantCore.
+    aliases: [ec, echantcore]
+    usage: /<command> <reload|give|slots|pebble|phineas>
+    permission: enchantcore.admin
+
+permissions:
+  enchantcore.admin:
+    description: Access to admin commands.
+    default: op
+  enchantcore.use:
+    description: Use enchant table GUI, anvil apply, etc.
+    default: true

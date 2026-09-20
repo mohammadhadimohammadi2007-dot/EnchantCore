@@ -1,0 +1,85 @@
+# Default number of enchant slots assigned when an item is first obtained.
+# Applied on: craft, smelt, and (once) when a matching item first passes through inventory.
+# Keys are Material names (Bukkit). "_*" wildcards match by prefix.
+# custom-items map is checked FIRST: keys are PDC "namespace:key" strings that
+# another plugin sets on the item; if present, that number is used.
+
+defaults:
+  # wood
+  WOODEN_SWORD: 2
+  WOODEN_PICKAXE: 2
+  WOODEN_AXE: 2
+  WOODEN_SHOVEL: 2
+  WOODEN_HOE: 2
+  # stone
+  STONE_SWORD: 2
+  STONE_PICKAXE: 2
+  STONE_AXE: 2
+  STONE_SHOVEL: 2
+  STONE_HOE: 2
+  # iron
+  IRON_SWORD: 3
+  IRON_PICKAXE: 3
+  IRON_AXE: 3
+  IRON_SHOVEL: 3
+  IRON_HOE: 3
+  IRON_HELMET: 3
+  IRON_CHESTPLATE: 3
+  IRON_LEGGINGS: 3
+  IRON_BOOTS: 3
+  # gold
+  GOLDEN_SWORD: 4
+  GOLDEN_PICKAXE: 4
+  GOLDEN_AXE: 4
+  GOLDEN_SHOVEL: 4
+  GOLDEN_HOE: 4
+  GOLDEN_HELMET: 4
+  GOLDEN_CHESTPLATE: 4
+  GOLDEN_LEGGINGS: 4
+  GOLDEN_BOOTS: 4
+  # diamond
+  DIAMOND_SWORD: 4
+  DIAMOND_PICKAXE: 4
+  DIAMOND_AXE: 4
+  DIAMOND_SHOVEL: 4
+  DIAMOND_HOE: 4
+  DIAMOND_HELMET: 4
+  DIAMOND_CHESTPLATE: 4
+  DIAMOND_LEGGINGS: 4
+  DIAMOND_BOOTS: 4
+  # netherite
+  NETHERITE_SWORD: 5
+  NETHERITE_PICKAXE: 5
+  NETHERITE_AXE: 5
+  NETHERITE_SHOVEL: 5
+  NETHERITE_HOE: 5
+  NETHERITE_HELMET: 5
+  NETHERITE_CHESTPLATE: 5
+  NETHERITE_LEGGINGS: 5
+  NETHERITE_BOOTS: 5
+  # leather / chain / turtle
+  LEATHER_HELMET: 2
+  LEATHER_CHESTPLATE: 2
+  LEATHER_LEGGINGS: 2
+  LEATHER_BOOTS: 2
+  CHAINMAIL_HELMET: 3
+  CHAINMAIL_CHESTPLATE: 3
+  CHAINMAIL_LEGGINGS: 3
+  CHAINMAIL_BOOTS: 3
+  TURTLE_HELMET: 3
+  # ranged / misc
+  BOW: 3
+  CROSSBOW: 3
+  TRIDENT: 3
+  FISHING_ROD: 3
+  ELYTRA: 3
+  SHIELD: 3
+  MACE: 4
+
+# Custom-item support:
+# When another plugin sets a PDC string key on the item that appears here,
+# EnchantCore uses THIS value instead of the material default.
+# Format: "namespace:key": slots
+custom-items: {}
+#  "myplugin:legendary_sword": 6
+#  "myplugin:rare_bow": 5

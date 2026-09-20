@@ -1,0 +1,23 @@
+# Rune item templates. All are consumed on use.
+runes:
+  POWER:
+    name: "<gradient:#ff5555:#ff9955>Power Rune</gradient>"
+    material: NETHER_STAR
+    lore:
+      - "<gray>Combine on anvil with an enchanted item."
+      - "<gray>Raises all enchantment levels by <yellow>+1</yellow>."
+      - "<dark_gray>(Respects each enchant's max level.)"
+  SLOT:
+    name: "<gradient:#55ff55:#55ffff>Slot Rune</gradient>"
+    material: AMETHYST_SHARD
+    lore:
+      - "<gray>Combine on anvil with an item."
+      - "<gray>Adds <yellow>+1</yellow> enchantment slot."
+      - "<dark_gray>(Max 12 slots.)"
+  PROTECTION:
+    name: "<gradient:#5555ff:#55ffff>Protection Rune</gradient>"
+    material: ECHO_SHARD
+    lore:
+      - "<gray>Combine on anvil with an item."
+      - "<gray>Absorbs the next Shatter."
+      - "<dark_gray>(Consumed when triggered.)"

@@ -1,0 +1,76 @@
+# GUI item templates. Each entry:
+#   material: bukkit Material name
+#   name: MiniMessage display name (optional; omit for no name)
+#   lore: list of MiniMessage lines
+#   model-data: custom model data int (0 = none)
+
+items:
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: "<gray>"
+
+  back:
+    material: BARRIER
+    name: "<red>← Back"
+
+  sort:
+    material: CHEST
+    name: "<yellow>Sort"
+    lore: [ "<gray>Click to change sort order" ]
+
+  prev:
+    material: ARROW
+    name: "<yellow>← Previous"
+
+  next:
+    material: ARROW
+    name: "<yellow>Next →"
+
+  # Root GUI icons
+  root-enchants:
+    material: KNOWLEDGE_BOOK
+    name: "<light_purple>Enchants"
+    lore: [ "<gray>Browse the enchant index." ]
+
+  root-enchant:
+    material: ENCHANTING_TABLE
+    name: "<yellow>Enchant"
+    lore:
+      - "<gray>Open the enchanting table."
+      - "<dark_gray>Place a Book of X to see offers."
+
+  # Filter buttons
+  filter-all:
+    material: CHEST
+    name: "All"
+  filter-weapons:
+    material: IRON_SWORD
+    name: "Weapons"
+  filter-tools:
+    material: IRON_PICKAXE
+    name: "Tools"
+  filter-armor:
+    material: IRON_CHESTPLATE
+    name: "Armor"
+
+  # Repair GUI icons
+  pebble-deposit:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<yellow>Place shattered item here"
+  pebble-action:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<green>Click to start repair"
+  pebble-claim:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<yellow>Click to claim finished item"
+
+  # Phineas
+  phineas-deposit:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<yellow>Place enchanted book here"
+  phineas-action:
+    material: LIME_STAINED_GLASS_PANE
+    name: "<green>Click to trade"
+  phineas-output:
+    material: LIGHT_GRAY_STAINED_GLASS_PANE
+    name: "<yellow>Output"
